@@ -313,6 +313,93 @@
     .nav-links { gap: 1.2rem; }
   }
 
+
+  /* ── LIGHT MODE ── */
+  body.light {
+    --bg:      #f5f7ff;
+    --surface: #ffffff;
+    --border:  #dde3f0;
+    --accent:  #3b6fd4;
+    --accent2: #6240c8;
+    --text:    #0f1623;
+    --muted:   #5a6580;
+  }
+  body.light nav {
+    background: rgba(245,247,255,.88);
+  }
+  body.light .hero-grid-bg {
+    background-image:
+      linear-gradient(#dde3f0 1px, transparent 1px),
+      linear-gradient(90deg, #dde3f0 1px, transparent 1px);
+  }
+
+  /* ── THEME TOGGLE BUTTON ── */
+  .theme-toggle {
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 99px; padding: .35rem .9rem;
+    cursor: pointer; font-size: .82rem; color: var(--muted);
+    display: inline-flex; align-items: center; gap: .4rem;
+    font-family: var(--sans); transition: border-color .2s, color .2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── CERT SECTION ── */
+  #certifications { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; }
+  .cert-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.6rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: border-color .2s, transform .2s;
+    position: relative; overflow: hidden;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .cert-card::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2));
+  }
+  .cert-logo {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .cert-body { flex: 1; }
+  .cert-issuer { font-size: .72rem; font-family: var(--mono); color: var(--accent); letter-spacing: .1em; text-transform: uppercase; margin-bottom: .3rem; }
+  .cert-title { font-size: .95rem; font-weight: 700; line-height: 1.3; margin-bottom: .5rem; }
+  .cert-meta { font-size: .78rem; color: var(--muted); display: flex; gap: .8rem; flex-wrap: wrap; align-items: center; }
+  .cert-status {
+    display: inline-flex; align-items: center; gap: .3rem;
+    font-size: .7rem; padding: .2rem .6rem; border-radius: 99px;
+    background: rgba(91,141,238,.12); color: var(--accent);
+    font-family: var(--mono); border: 1px solid rgba(91,141,238,.2);
+  }
+  .cert-status::before { content: '●'; font-size: .45rem; }
+
+  /* ── ACHIEVEMENTS ── */
+  #achievements { background: var(--bg); }
+  .achievement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; }
+  .achievement-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.6rem;
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    transition: border-color .2s, transform .2s;
+    position: relative; overflow: hidden;
+  }
+  .achievement-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .achievement-card::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, #f59e0b, #ef4444);
+  }
+  .achievement-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .achievement-body { flex: 1; }
+  .achievement-label { font-size: .72rem; font-family: var(--mono); color: #f59e0b; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .3rem; }
+  .achievement-title { font-size: .95rem; font-weight: 700; line-height: 1.3; margin-bottom: .4rem; }
+  .achievement-meta { font-size: .78rem; color: var(--muted); }
+
   /* scroll reveal */
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
   .reveal.visible { opacity: 1; transform: none; }
@@ -327,9 +414,12 @@
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#achievements">Awards</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
 </nav>
 
 <!-- HERO -->
@@ -407,9 +497,11 @@
       <h3>Programming</h3>
       <div class="skill-tags">
         <span class="tag">Python</span>
-        <span class="tag">SQL</span>
+        <span class="tag">C/C++</span>
         <span class="tag">Java</span>
-        <span class="tag">C++</span>
+        <span class="tag">SQL</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
       </div>
     </div>
     <div class="skill-card">
@@ -421,28 +513,36 @@
         <span class="tag">TensorFlow</span>
         <span class="tag">Keras</span>
         <span class="tag">PyTorch</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Matplotlib</span>
       </div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">📊</div>
       <div class="skill-cat">Specialised</div>
-      <h3>Data Science</h3>
+      <h3>Data & AI</h3>
       <div class="skill-tags">
-        <span class="tag">Pandas</span>
-        <span class="tag">NumPy</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Data Analysis</span>
+        <span class="tag">LLM APIs (Gemini)</span>
         <span class="tag">Power BI</span>
         <span class="tag">Big Data</span>
       </div>
     </div>
     <div class="skill-card">
       <div class="skill-icon">🛠️</div>
-      <div class="skill-cat">Tools</div>
+      <div class="skill-cat">Tools & Frameworks</div>
       <h3>Dev & Infra</h3>
       <div class="skill-tags">
+        <span class="tag">FastAPI</span>
         <span class="tag">Flask</span>
         <span class="tag">Git</span>
+        <span class="tag">LlamaIndex</span>
+        <span class="tag">Qdrant</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">REST APIs</span>
         <span class="tag">MySQL</span>
-        <span class="tag">MongoDB</span>
       </div>
     </div>
   </div>
@@ -456,19 +556,20 @@
 
     <div class="project-card">
       <div class="project-header">
-        <div class="project-icon">📈</div>
+        <div class="project-icon">🤖</div>
         <div class="project-links">
-          <a href="#" class="icon-link" title="GitHub">⬡</a>
-          <a href="#" class="icon-link" title="Live Demo">↗</a>
+          <a href="https://github.com/satyamgupta12" class="icon-link" title="GitHub">⬡</a>
         </div>
       </div>
-      <h3>Power BI Sales Dashboard</h3>
-      <p>An interactive sales analytics dashboard that surfaces revenue trends, regional breakdowns, and KPI tracking across product lines — turning raw CSVs into executive-ready reports.</p>
+      <h3>RAG Chatbot</h3>
+      <p>Built a Retrieval-Augmented Generation (RAG) app using FastAPI, LlamaIndex, Qdrant & Google Gemini for context-aware PDF question answering. End-to-end pipeline: PDF ingestion → semantic chunking → Gemini vector embeddings → similarity search over Qdrant. Interactive Streamlit frontend for real-time document querying.</p>
       <div class="project-stack">
-        <span class="tag">Power BI</span>
-        <span class="tag">DAX</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Excel</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">LlamaIndex</span>
+        <span class="tag">Google Gemini</span>
+        <span class="tag">Qdrant</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Python</span>
       </div>
     </div>
 
@@ -479,13 +580,13 @@
           <a href="https://github.com/satyamgupta12" class="icon-link" title="GitHub">⬡</a>
         </div>
       </div>
-      <h3>College DBMS System</h3>
-      <p>A full-featured relational database management system for academic records — handling student data, course registrations, grades, and faculty assignments with a normalised schema.</p>
+      <h3>College Database Management System</h3>
+      <p>Multi-role DBMS in Python & MySQL handling Admin, Student, and Teacher workflows with role-based access control. Normalised schema with 10+ tables reducing data redundancy; secure session-based auth preventing unauthorised access across 3 distinct user roles; CLI interface for CRUD operations across 500+ student records.</p>
       <div class="project-stack">
-        <span class="tag">MySQL</span>
-        <span class="tag">Flask</span>
         <span class="tag">Python</span>
-        <span class="tag">HTML/CSS</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Session Auth</span>
+        <span class="tag">CLI</span>
       </div>
     </div>
 
@@ -526,25 +627,65 @@
   </div>
 </section>
 
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-tag">04 / Certifications</div>
+  <h2>Learning never stops</h2>
+  <div class="cert-grid reveal">
+    <div class="cert-card">
+      <div class="cert-logo">🏭</div>
+      <div class="cert-body">
+        <div class="cert-issuer">NPTEL · IIT</div>
+        <div class="cert-title">Introduction to Industry 4.0 & Industrial IoT</div>
+        <div class="cert-meta"><span>12 weeks</span><span class="cert-status">In Progress</span></div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-logo">🧠</div>
+      <div class="cert-body">
+        <div class="cert-issuer">NPTEL · IIT</div>
+        <div class="cert-title">Introduction to Large Language Models (LLMs)</div>
+        <div class="cert-meta"><span>12 weeks</span><span class="cert-status">In Progress</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-tag">05 / Achievements</div>
+  <h2>Milestones</h2>
+  <div class="achievement-grid reveal">
+    <div class="achievement-card">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-body">
+        <div class="achievement-label">NIMCET 2024</div>
+        <div class="achievement-title">All India Rank 735</div>
+        <div class="achievement-meta">National Level MCA Entrance Examination</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section-tag">04 / Experience</div>
+  <div class="section-tag">06 / Experience</div>
   <h2>Where I've worked</h2>
   <div class="exp-timeline reveal">
     <div class="exp-item">
-      <div class="exp-date">2023 –<br/>Present</div>
+      <div class="exp-date">2024 –<br/>2027</div>
       <div class="exp-body">
-        <div class="exp-role">MCA Student — Data Science</div>
-        <div class="exp-company">NIT Patna · 4th Semester</div>
-        <div class="exp-desc">Coursework spanning Machine Learning, Big Data Analytics, DBMS, and Algorithms. Building projects in ML/DL and preparing intensively for campus placements.</div>
+        <div class="exp-role">MCA Student — Data Science & Informatics</div>
+        <div class="exp-company">National Institute of Technology, Patna · CGPA 7.68</div>
+        <div class="exp-desc">Coursework spanning Machine Learning, Big Data Analytics, DBMS, and Algorithms. Building production-grade ML/DL & LLM projects, doing two NPTEL certifications, and preparing intensively for campus placements 2025.</div>
       </div>
     </div>
     <div class="exp-item">
-      <div class="exp-date">Prior</div>
+      <div class="exp-date">Jan 2023 –<br/>Feb 2024</div>
       <div class="exp-body">
-        <div class="exp-role">Backend Operations</div>
-        <div class="exp-company">PhysicsWallah (PW)</div>
-        <div class="exp-desc">Gained hands-on experience in backend operations at scale — working with data pipelines, operations systems, and understanding production-grade infrastructure at one of India's largest ed-tech platforms.</div>
+        <div class="exp-role">Junior Associate</div>
+        <div class="exp-company">PhysicsWallah (PW) · Remote</div>
+        <div class="exp-desc">Managed backend operations of PW's learning platform (Penpencil V1 & V2) supporting 10,000+ active students. Automated bulk upload workflows reducing manual data entry by ~40%. Maintained 99.9% uptime for student content across live and recorded sessions. Identified and resolved 100+ data discrepancies ensuring uninterrupted student access.</div>
       </div>
     </div>
   </div>
@@ -552,7 +693,7 @@
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section-tag" style="justify-content:center">05 / Contact</div>
+  <div class="section-tag" style="justify-content:center">07 / Contact</div>
   <div class="contact-inner">
     <h2>Let's connect</h2>
     <p>Open to Data Science, ML Engineering, and Backend roles for campus placements 2025. Drop me a message — I respond fast.</p>
@@ -561,6 +702,8 @@
       <a href="https://github.com/satyamgupta12" class="contact-chip" target="_blank">⬡ satyamgupta12</a>
       <a href="https://www.linkedin.com/in/satyam-gupta-06bb5719a" class="contact-chip" target="_blank">in LinkedIn</a>
       <a href="mailto:g.satyamgupta12@gmail.com" class="contact-chip">✉ g.satyamgupta12@gmail.com</a>
+      <a href="mailto:satyamg.mca24@nitp.ac.in" class="contact-chip">✉ satyamg.mca24@nitp.ac.in</a>
+      <a href="tel:+918181813740" class="contact-chip">📞 +91-8181813740</a>
     </div>
   </div>
 </section>
@@ -571,6 +714,14 @@
 </footer>
 
 <script>
+  // theme toggle
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeBtn');
+    body.classList.toggle('light');
+    btn.textContent = body.classList.contains('light') ? '🌙 Dark' : '☀️ Light';
+  }
+
   // scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver((entries) => {
